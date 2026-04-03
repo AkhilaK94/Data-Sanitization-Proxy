@@ -1,0 +1,25 @@
+graph LR
+  A[React Frontend]
+  B[Python Middleware]
+
+  subgraph Middleware
+    C[Cache check TTL 30s]
+    D[Upstream fetch posts]
+    E[Filter heavy bodies]
+    F[Enrich sentiment]
+    G[Paginate 8 per page]
+    H[Cache store]
+    I[Return cached HIT]
+    J[Return fresh MISS]
+  end
+
+  A --> B
+  B --> C
+  C --> I
+  C --> D
+  D --> E --> F --> G --> H --> J
+  I --> A
+  J --> A
+
+  classDef service fill:#f9f9f9,stroke:#333,stroke-width:1px;
+  class Middleware service;
